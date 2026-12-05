@@ -1,0 +1,169 @@
+.tools-section {
+    min-height: 80vh;
+    padding: 70px 8%;
+    text-align: center;
+    background:
+        radial-gradient(circle at top right, #29205c, transparent 40%),
+        #080b1a;
+}
+
+.tools-section h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.tools-section > p {
+    color: #aeb6cc;
+    font-size: 17px;
+    margin-bottom: 35px;
+}
+
+#searchInput {
+    width: 100%;
+    max-width: 600px;
+    padding: 16px 20px;
+    border: 1px solid #494477;
+    border-radius: 10px;
+    background: #171b35;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+#searchInput:focus {
+    border-color: #8b5cf6;
+}
+
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 30px 0;
+}
+
+.filter-btn {
+    padding: 11px 24px;
+    border: 1px solid #494477;
+    border-radius: 8px;
+    background: #171b35;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: linear-gradient(90deg, #7c3aed, #2563eb);
+    border-color: transparent;
+}
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 40px;
+}
+
+@media (max-width: 850px) {
+    .tools-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .tools-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tools-section h1 {
+        font-size: 32px;
+    }
+}
+
+/* AI Tool Cards */
+
+#categoryFilter {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    margin: 15px auto;
+    padding: 14px;
+    background: #171b35;
+    color: white;
+    border: 1px solid #494477;
+    border-radius: 9px;
+    font-size: 15px;
+    outline: none;
+}
+
+.tool-card {
+    background: linear-gradient(145deg, #191d3e, #10152e);
+    border: 1px solid #343963;
+    border-radius: 16px;
+    padding: 28px;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.tool-card:hover {
+    transform: translateY(-7px);
+    border-color: #8b5cf6;
+    box-shadow: 0 12px 30px #4930a044;
+}
+
+.tool-logo {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #29234f;
+    border-radius: 14px;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.tool-card h2 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.tool-category {
+    color: #a78bfa;
+    margin-bottom: 12px;
+}
+
+.tool-description {
+    color: #b8c1d6;
+    line-height: 1.7;
+    min-height: 75px;
+}
+
+.pricing-badge {
+    display: inline-block;
+    margin: 15px 0;
+    padding: 7px 14px;
+    background: #3b3262;
+    color: #d8b4fe;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.visit-btn {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    margin-top: 12px;
+    background: linear-gradient(90deg, #7c3aed, #2563eb);
+    color: white;
+    text-decoration: none;
+    border-radius: 9px;
+    transition: 0.3s;
+}
+
+.visit-btn:hover {
+    opacity: 0.85;
+}

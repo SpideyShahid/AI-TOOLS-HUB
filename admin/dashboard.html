@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | AI Tools Hub</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+    <header class="dashboard-header">
+        <h2>💜 AI Tools Hub <span>Admin</span></h2>
+        <a href="../frontend/index.html">View Website ↗</a>
+        <button id="logoutBtn">🚪 Logout</button>
+    </header>
+
+    <main class="dashboard">
+
+        <h1>Welcome, Admin! 👑</h1>
+        <p class="subtitle">Manage your AI Tools Hub website.</p>
+
+        <section class="stats-container">
+            <div class="stat-card">
+                <h3>Total AI Tools</h3>
+                <p id="totalTools">0</p>
+            </div>
+
+            <div class="stat-card">
+             <h3>Total Categories</h3>
+             <p id="totalCategories">0</p>
+
+            </div>
+
+            <div class="stat-card">
+                <h3>Website Status</h3>
+                <p class="online">Online</p>
+            </div>
+        </section>
+
+        <section class="admin-actions">
+
+            <div class="action-card">
+                <h2>➕ Add New Tool</h2>
+                <p>Add a new AI tool to your website.</p>
+                <a href="add-tool.html">Add Tool →</a>
+            </div>
+
+            <div class="action-card">
+                <h2>🛠️ Manage Tools</h2>
+                <p>Edit or delete existing AI tools.</p>
+                <a href="manage-tools.html">Manage Tools →</a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        AI Tools Hub © 2026 | Admin Panel
+    </footer>
+
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>

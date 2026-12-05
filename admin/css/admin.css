@@ -1,0 +1,318 @@
+```css
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #080b1a, #171044, #10234b);
+    color: white;
+    min-height: 100vh;
+}
+
+/* ADMIN LOGIN */
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 430px;
+    padding: 40px;
+    background: #151936;
+    border: 1px solid #393568;
+    border-radius: 18px;
+    box-shadow: 0 15px 50px #00000055;
+}
+
+.admin-logo {
+    font-size: 45px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.login-box h1 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.login-box > p {
+    text-align: center;
+    color: #aeb6cc;
+    margin-bottom: 30px;
+}
+
+.login-box label {
+    display: block;
+    margin: 18px 0 9px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 14px;
+    background: #0d122b;
+    border: 1px solid #45436f;
+    border-radius: 8px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+.login-box input:focus {
+    border-color: #8b5cf6;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #7c3aed, #2563eb);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-box button:hover {
+    opacity: 0.9;
+}
+
+.back-home {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    color: #a78bfa;
+    text-decoration: none;
+}
+
+/* ADMIN DASHBOARD */
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #0d1024;
+    border-bottom: 1px solid #343963;
+}
+
+.dashboard-header h2 {
+    color: white;
+}
+
+.dashboard-header h2 span {
+    color: #a78bfa;
+}
+
+.dashboard-header a {
+    color: white;
+    text-decoration: none;
+    background: linear-gradient(90deg, #7c3aed, #2563eb);
+    padding: 11px 18px;
+    border-radius: 8px;
+}
+
+.dashboard {
+    padding: 55px 8%;
+    min-height: 75vh;
+    background: #080b1a;
+}
+
+.dashboard h1 {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #aeb6cc;
+    margin-bottom: 35px;
+}
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.stat-card {
+    background: #171b35;
+    border: 1px solid #343963;
+    padding: 28px;
+    border-radius: 14px;
+}
+
+.stat-card h3 {
+    color: #aeb6cc;
+    margin-bottom: 18px;
+}
+
+.stat-card p {
+    font-size: 32px;
+    font-weight: bold;
+    color: #a78bfa;
+}
+
+.stat-card .online {
+    color: #4ade80;
+    font-size: 25px;
+}
+
+.admin-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.action-card {
+    background: linear-gradient(145deg, #191d3e, #10152e);
+    border: 1px solid #343963;
+    border-radius: 15px;
+    padding: 30px;
+    transition: 0.3s;
+}
+
+.action-card:hover {
+    transform: translateY(-5px);
+    border-color: #8b5cf6;
+}
+
+.action-card h2 {
+    margin-bottom: 15px;
+}
+
+.action-card p {
+    color: #aeb6cc;
+    margin-bottom: 25px;
+}
+
+.action-card a {
+    display: inline-block;
+    padding: 12px 20px;
+    background: linear-gradient(90deg, #7c3aed, #2563eb);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #080b1a;
+    color: #aeb6cc;
+}
+
+/* ADD NEW TOOL PAGE */
+
+.add-tool-section {
+    max-width: 750px;
+    margin: 50px auto;
+    padding: 35px;
+    background: #151936;
+    border: 1px solid #393568;
+    border-radius: 16px;
+}
+
+.add-tool-section h1 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.add-tool-section > p {
+    color: #aeb6cc;
+    margin-bottom: 30px;
+}
+
+#addToolForm label {
+    display: block;
+    margin: 20px 0 9px;
+    color: white;
+}
+
+#addToolForm input,
+#addToolForm select,
+#addToolForm textarea {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: #0d122b;
+    border: 1px solid #45436f;
+    border-radius: 8px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+#addToolForm textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+#addToolForm input:focus,
+#addToolForm select:focus,
+#addToolForm textarea:focus {
+    border-color: #8b5cf6;
+}
+
+#addToolForm button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 28px;
+    background: linear-gradient(90deg, #7c3aed, #2563eb);
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#addToolForm button:hover {
+    opacity: 0.9;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 700px) {
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-header {
+        padding: 18px 5%;
+        gap: 15px;
+    }
+
+    .dashboard {
+        padding: 35px 5%;
+    }
+}
+
+@media (max-width: 600px) {
+    .add-tool-section {
+        margin: 20px;
+        padding: 22px;
+    }
+
+    .dashboard-header h2 {
+        font-size: 18px;
+    }
+
+    .login-box {
+        padding: 25px;
+    }
+}

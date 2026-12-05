@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+
+<html lang="en"> <head> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Tool | AI Tools Hub\</title>     
+    <link rel="stylesheet" href="css/admin.css"> </head> <body>
+
+<header class="dashboard-header">   <h2>💜 AI Tools Hub <span>Admin</span></h2>     <a href="dashboard.html">Dashboard</a> </header>
+
+<main class="add-tool-section">
+
+<h1>➕ Add New AI Tool</h1>
+<p>Add a new AI tool to your website.</p>
+
+<form id="addToolForm">
+
+    <label for="toolName">Tool Name</label>
+    <input type="text" id="toolName"
+        placeholder="Example: ChatGPT" required>
+
+    <label for="toolLogo">Tool Logo / Emoji</label>
+    <input type="text" id="toolLogo"
+        placeholder="Example: 🤖">
+
+    <label for="toolCategory">Category</label>
+    <select id="toolCategory" required>
+        <option value="">Select Category</option>
+        <option value="Chatbot">AI Chatbot</option>
+        <option value="Image">AI Image</option>
+        <option value="Video">AI Video</option>
+        <option value="Writing">AI Writing</option>
+        <option value="Coding">AI Coding</option>
+        <option value="Music">AI Music</option>
+        <option value="Education">AI Education</option>
+    </select>
+
+    <label for="toolPricing">Pricing</label>
+    <select id="toolPricing" required>
+        <option value="">Select Pricing</option>
+        <option value="Free">Free</option>
+        <option value="Paid">Paid</option>
+        <option value="Freemium">Freemium</option>
+    </select>
+
+    <label for="toolDescription">Description</label>
+    <textarea id="toolDescription"
+        placeholder="Explain what this AI tool does..."
+        required></textarea>
+
+    <label for="toolWebsite">Official Website Link</label>
+    <input type="url" id="toolWebsite"
+        placeholder="https://example.com" required>
+
+    <button type="submit">Add AI Tool →</button>
+
+</form>
+
+<a href="dashboard.html" class="back-home">
+    ← Back to Dashboard
+</a>
+
+</main>
+
+<script src="./js/add-tool.js"></script>
+</body>
+</html>
