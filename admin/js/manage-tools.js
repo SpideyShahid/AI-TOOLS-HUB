@@ -10,7 +10,7 @@ async function loadTools() {
     }
 
     try {
-        const response = await fetch("http://localhost:5000/api/tools");
+        const response = await fetch("https://ai-tools-hub-backend-tpo6.onrender.com//api/tools");
         const data = await response.json();
 
         if (!data.success || !data.tools.length) {
@@ -50,7 +50,7 @@ async function editTool(id) {
     const adminToken = localStorage.getItem("adminToken");
 
     try {
-        const response = await fetch("http://localhost:5000/api/tools");
+        const response = await fetch("https://ai-tools-hub-backend-tpo6.onrender.com/api/tools");
         const data = await response.json();
 
         const tool = data.tools.find(item => item.id === id);
@@ -79,7 +79,7 @@ async function editTool(id) {
         if (website === null) return;
 
         const updateResponse = await fetch(
-            `http://localhost:5000/api/tools/${id}`,
+            `https://ai-tools-hub-backend-tpo6.onrender.com/api/tools/${id}`,
             {
                 method: "PUT",
                 headers: {
@@ -114,7 +114,7 @@ async function deleteTool(id) {
 
     try {
         const response = await fetch(
-            `http://localhost:5000/api/tools/${id}`,
+            `https://ai-tools-hub-backend-tpo6.onrender.com/api/tools/${id}`,
             {
                 method: "DELETE",
                 headers: {

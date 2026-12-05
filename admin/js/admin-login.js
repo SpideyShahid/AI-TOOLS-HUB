@@ -8,7 +8,7 @@ if (loginForm) {
         const password = document.getElementById("password").value;
 
         try {
-            const response = await fetch("http://localhost:5000/api/auth/admin-login", {
+            const response = await fetch("https://ai-tools-hub-backend-tpo6.onrender.com/api/auth/admin-login", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

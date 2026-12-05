@@ -19,7 +19,7 @@ let selectedPricing = "all";
 // LOAD TOOLS FROM DATABASE
 async function loadTools() {
     try {
-        const response = await fetch("http://localhost:5000/api/tools");
+        const response = await fetch("https://ai-tools-hub-backend-tpo6.onrender.com/api/tools");
         const data = await response.json();
 
         if (!response.ok || !data.success) {
