@@ -1,4 +1,3 @@
-javascript
 const API_URL = "https://ai-tools-hub-backend-tpo6.onrender.com/api/tools";
 
 const toolsContainer = document.getElementById("toolsContainer");
@@ -154,4 +153,3 @@ async function deleteTool(id) {
 
 
 loadTools();
-```
