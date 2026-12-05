@@ -1,3 +1,6 @@
+javascript
+const API_URL = "https://ai-tools-hub-backend-tpo6.onrender.com/api/tools";
+
 const toolsContainer = document.getElementById("toolsContainer");
 
 async function loadTools() {
@@ -10,10 +13,15 @@ async function loadTools() {
     }
 
     try {
-        const response = await fetch("https://ai-tools-hub-backend-tpo6.onrender.com//api/tools");
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+            throw new Error("Failed to load tools");
+        }
+
         const data = await response.json();
 
-        if (!data.success || !data.tools.length) {
+        if (!data.success || !data.tools || !data.tools.length) {
             toolsContainer.innerHTML = "<p>No AI tools found.</p>";
             return;
         }
@@ -21,12 +29,15 @@ async function loadTools() {
         toolsContainer.innerHTML = data.tools.map(tool => `
             <div class="tool-card">
                 <h3>${tool.logo || "🤖"} ${tool.name}</h3>
+
                 <p><strong>Category:</strong> ${tool.category}</p>
                 <p><strong>Pricing:</strong> ${tool.pricing}</p>
                 <p>${tool.description}</p>
 
                 <a href="${tool.website}" target="_blank"
-                   rel="noopener noreferrer">Visit Website</a>
+                   rel="noopener noreferrer">
+                   Visit Website
+                </a>
 
                 <br><br>
 
@@ -41,16 +52,17 @@ async function loadTools() {
         `).join("");
 
     } catch (error) {
-        console.error(error);
+        console.error("Load Tools Error:", error);
         toolsContainer.innerHTML = "<p>Could not load tools.</p>";
     }
 }
+
 
 async function editTool(id) {
     const adminToken = localStorage.getItem("adminToken");
 
     try {
-        const response = await fetch("https://ai-tools-hub-backend-tpo6.onrender.com/api/tools");
+        const response = await fetch(API_URL);
         const data = await response.json();
 
         const tool = data.tools.find(item => item.id === id);
@@ -78,19 +90,21 @@ async function editTool(id) {
         const website = prompt("Website:", tool.website);
         if (website === null) return;
 
-        const updateResponse = await fetch(
-            `https://ai-tools-hub-backend-tpo6.onrender.com/api/tools/${id}`,
-            {
-                method: "PUT",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Authorization": `Bearer ${adminToken}`
-                },
-                body: JSON.stringify({
-                    name, logo, category, pricing, description, website
-                })
-            }
-        );
+        const updateResponse = await fetch(`${API_URL}/${id}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${adminToken}`
+            },
+            body: JSON.stringify({
+                name,
+                logo,
+                category,
+                pricing,
+                description,
+                website
+            })
+        });
 
         const result = await updateResponse.json();
 
@@ -102,26 +116,26 @@ async function editTool(id) {
         }
 
     } catch (error) {
-        console.error(error);
+        console.error("Edit Tool Error:", error);
         alert("Backend connection failed!");
     }
 }
 
+
 async function deleteTool(id) {
-    if (!confirm("Are you sure you want to delete this AI Tool?")) return;
+    if (!confirm("Are you sure you want to delete this AI Tool?")) {
+        return;
+    }
 
     const adminToken = localStorage.getItem("adminToken");
 
     try {
-        const response = await fetch(
-            `https://ai-tools-hub-backend-tpo6.onrender.com/api/tools/${id}`,
-            {
-                method: "DELETE",
-                headers: {
-                    "Authorization": `Bearer ${adminToken}`
-                }
+        const response = await fetch(`${API_URL}/${id}`, {
+            method: "DELETE",
+            headers: {
+                "Authorization": `Bearer ${adminToken}`
             }
-        );
+        });
 
         const data = await response.json();
 
@@ -133,8 +147,11 @@ async function deleteTool(id) {
         }
 
     } catch (error) {
+        console.error("Delete Tool Error:", error);
         alert("Backend connection failed!");
     }
 }
 
+
 loadTools();
+```
